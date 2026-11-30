@@ -1,6 +1,3 @@
-// =========================================================
-// 1. Recursos do Dispositivo (Vibração, Câmera, Notificação, Áudio, Geo)
-// =========================================================
 let localizacaoAtual = "";
 let streamAtivo = null;
 
@@ -14,7 +11,6 @@ function vibrar(padrao = 50, avisarSeNaoSuportar = false) {
 
 async function startCamera() {
   const video = document.getElementById("camera");
-  const fallback = document.getElementById("camera-fallback");
 
   // Se já estiver aberta, fecha a câmera
   if (streamAtivo) {
@@ -31,6 +27,17 @@ async function startCamera() {
       audio: false
     });
 
+    streamAtivo = stream;
+    video.hidden = false;
+    video.srcObject = stream;
+  } catch {
+    video.hidden = true;
+    const novaAba = window.open("gato.gif", "_blank");
+    if (novaAba) {
+      novaAba.focus();
+    }
+  }
+}
     streamAtivo = stream;
     fallback.hidden = true;
     video.hidden = false;
