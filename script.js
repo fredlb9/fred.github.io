@@ -1,3 +1,6 @@
+// =========================================================
+// 1. Recursos do Dispositivo (Vibração, Câmera, Notificação, Áudio, Geo)
+// =========================================================
 let localizacaoAtual = "";
 let streamAtivo = null;
 
@@ -22,10 +25,6 @@ async function startCamera() {
   }
 
   try {
-    if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
-      throw new Error("Câmera indisponível");
-    }
-
     const stream = await navigator.mediaDevices.getUserMedia({
       video: { facingMode: "environment" },
       audio: false
@@ -36,32 +35,10 @@ async function startCamera() {
     video.srcObject = stream;
   } catch {
     video.hidden = true;
-
-    // Tenta abrir em nova aba; se o navegador bloquear o pop-up, abre na mesma aba
-    const novaAba = window.open("gato.gif", "_blank");
-    if (!novaAba || novaAba.closed || typeof novaAba.closed === "undefined") {
-      window.location.href = "gato.gif";
-    }
-  }
-}
-    streamAtivo = stream;
-    video.hidden = false;
-    video.srcObject = stream;
-  } catch {
-    video.hidden = true;
     const novaAba = window.open("gato.gif", "_blank");
     if (novaAba) {
       novaAba.focus();
     }
-  }
-}
-    streamAtivo = stream;
-    fallback.hidden = true;
-    video.hidden = false;
-    video.srcObject = stream;
-  } catch {
-    video.hidden = true;
-    fallback.hidden = false;
   }
 }
 
